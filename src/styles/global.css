@@ -1,0 +1,306 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg: #08090b;
+  --color-hero-bg: #0a0c18;
+  --color-panel: #12141c;
+  --color-border: #22252f;
+  --color-signal: #5eead4;
+  --color-text-primary: #F5F5F7;
+  --color-text-muted: #8A8F98;
+}
+
+@theme {
+  --color-bg: #08090b;
+  --color-hero-bg: #0a0c18;
+  --color-panel: #12141c;
+  --color-border: #22252f;
+  --color-signal: #5eead4;
+  --color-text-primary: #F5F5F7;
+  --color-text-muted: #8A8F98;
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--color-hero-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor * {
+    cursor: none !important;
+  }
+
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor select {
+    cursor: text !important;
+  }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+/* Discrete jumps mimic film grain flicker; smooth motion reads as drift */
+@keyframes grain-shift {
+  0% {
+    transform: translate(0, 0);
+  }
+  20% {
+    transform: translate(-3%, 2%);
+  }
+  40% {
+    transform: translate(2%, -3%);
+  }
+  60% {
+    transform: translate(-2%, -2%);
+  }
+  80% {
+    transform: translate(3%, 3%);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+.grain-overlay {
+  animation: grain-shift 0.6s steps(1, end) infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain-overlay {
+    animation: none;
+  }
+}
+
+code,
+pre,
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+@keyframes hero-scroll-cue {
+  0% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(8px);
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0.9;
+  }
+}
+
+.hero-scroll-dot {
+  animation: hero-scroll-cue 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-dot {
+    animation: none;
+  }
+}
+
+/* Live status indicator — expanding ring reads as a heartbeat */
+@keyframes signal-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(94, 234, 212, 0.45);
+  }
+  50% {
+    opacity: 0.6;
+    box-shadow: 0 0 0 5px rgba(94, 234, 212, 0);
+  }
+}
+
+.signal-pulse {
+  animation: signal-pulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-pulse {
+    animation: none;
+  }
+}
+
+/* Panel hover accent — color/shadow only so it never fights GSAP transforms */
+.panel-glow {
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+@media (pointer: fine) {
+  .panel-glow:hover {
+    border-color: color-mix(in oklab, var(--color-signal) 35%, transparent);
+    box-shadow:
+      0 24px 80px rgba(0, 0, 0, 0.45),
+      0 0 0 1px color-mix(in oklab, var(--color-signal) 12%, transparent),
+      0 0 40px color-mix(in oklab, var(--color-signal) 10%, transparent);
+  }
+}
+
+/* ——— Shared interactive transitions ——— */
+
+a,
+button,
+[role='button'] {
+  transition:
+    color 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    opacity 0.25s ease,
+    box-shadow 0.3s ease,
+    transform 0.2s ease;
+}
+
+:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--color-signal) 70%, transparent);
+  outline-offset: 3px;
+}
+
+.btn-press:active {
+  transform: scale(0.97);
+}
+
+.btn-surface {
+  position: relative;
+  overflow: hidden;
+  transition:
+    opacity 0.25s ease,
+    box-shadow 0.35s ease,
+    border-color 0.3s ease,
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.14) 50%,
+    transparent 60%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+
+@media (pointer: fine) {
+  .btn-surface:hover::after {
+    transform: translateX(120%);
+  }
+
+  .btn-surface:hover {
+    box-shadow: 0 0 28px color-mix(in oklab, var(--color-signal) 22%, transparent);
+  }
+
+  .btn-surface:active {
+    transform: scale(0.97);
+  }
+}
+
+.field-lift {
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.field-lift:focus {
+  border-color: var(--color-signal);
+  box-shadow:
+    0 0 0 1px var(--color-signal),
+    0 0 24px color-mix(in oklab, var(--color-signal) 12%, transparent);
+}
+
+.label-lift {
+  transition: color 0.25s ease;
+}
+
+.group:focus-within .label-lift,
+.field-group:focus-within .label-lift {
+  color: var(--color-signal);
+}
+
+.stat-inner {
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.3s ease;
+}
+
+@media (pointer: fine) {
+  .panel-glow:hover .stat-inner {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a,
+  button,
+  [role='button'],
+  .btn-surface,
+  .btn-surface::after,
+  .field-lift,
+  .label-lift,
+  .stat-inner {
+    transition: none !important;
+  }
+
+  .btn-surface::after {
+    display: none;
+  }
+
+  .btn-surface:active,
+  .btn-press:active {
+    transform: none;
+  }
+}
