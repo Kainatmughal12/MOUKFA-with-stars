@@ -265,7 +265,6 @@ export default function Portfolio() {
                   key={project.id}
                   data-project-card
                   data-project-id={project.id}
-                  data-cursor-hover
                   className={`panel-glow flex w-[min(440px,86vw)] shrink-0 flex-col overflow-hidden rounded-2xl border bg-panel shadow-[0_24px_80px_rgba(0,0,0,0.45)] transition-[border-color] duration-300 ${
                     isActive ? 'border-signal/35' : 'border-border'
                   }${reducedMotion ? ' snap-center' : ''}`}

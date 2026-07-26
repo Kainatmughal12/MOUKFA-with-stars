@@ -163,7 +163,6 @@ export default function ProductShowcase() {
   return (
     <div
       ref={rootRef}
-      data-cursor-hover
       className="w-full max-w-[900px] overflow-hidden rounded-2xl border border-border bg-panel shadow-[0_24px_80px_rgba(0,0,0,0.45)]"
     >
       <div className="flex flex-col md:flex-row md:min-h-[420px]">

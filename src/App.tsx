@@ -3,7 +3,6 @@ import type Lenis from 'lenis'
 import { createLenis } from './lib/lenis'
 import { gsap, ScrollTrigger } from './lib/gsap'
 import Preloader from './components/Preloader'
-import CustomCursor from './components/CustomCursor'
 import GrainOverlay from './components/GrainOverlay'
 import Starfield from './components/Starfield'
 import ScrollAtmosphere from './components/ScrollAtmosphere'
@@ -86,7 +85,6 @@ function App() {
         onRevealStart={handleRevealStart}
         onComplete={handlePreloaderComplete}
       />
-      <CustomCursor />
       <GrainOverlay />
       <Nav ready={contentReady} />
       <div
